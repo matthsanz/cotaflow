@@ -2,13 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Cotação assistida</title>
+<title>Cotaflow</title>
 <meta name="description" content="Simulação: veja um pedido de cotação virar uma proposta pronta para o vendedor conferir. Dados fictícios.">
-<meta property="og:title" content="Veja um pedido virar proposta">
+<meta property="og:title" content="Cotaflow: veja um pedido virar proposta">
 <meta property="og:description" content="Simulação com dados fictícios: o assistente monta a proposta, o vendedor confere e aprova.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2044'%3E%3Crect%20width='48'%20height='44'%20rx='9'%20fill='%2300563b'/%3E%3Cpath%20d='M32%2013.500A13%2013%200%201%200%2032%2030.500'%20fill='none'%20stroke='%232fa35b'%20stroke-width='7'/%3E%3Cpath%20d='M32%2013.500A13%2013%200%201%200%2032%2030.500'%20fill='none'%20stroke='%23ffe94a'%20stroke-width='7'%20stroke-dasharray='7%207'/%3E%3Cpath%20d='M30%2022h12M37%2016.500l5.500%205.500-5.500%205.500'%20fill='none'%20stroke='%23fff'%20stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -46,7 +47,9 @@ header{background:var(--band);color:var(--onband);overflow:hidden}
 .hero svg{display:block;width:100%;height:196px}
 .hero>div{padding-bottom:10px}
 header :focus-visible,footer :focus-visible{outline-color:#ffe94a}
-h1{font-size:clamp(32px,4.4vw,50px);padding-top:26px}
+h1{font-size:clamp(32px,4.4vw,50px);padding-top:16px}
+.brand{display:flex;align-items:center;gap:9px;padding-top:20px;font:700 25px/1 "Barlow Semi Condensed","Arial Narrow",sans-serif}
+.hero .brand svg{display:block;width:35px;height:30px;flex:none}
 .lead{margin-top:10px;font-size:19px;line-height:1.4}
 .pick{margin:18px 0 0;font-weight:600}
 .tabs{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#8fb5a5 transparent}
@@ -157,7 +160,8 @@ footer button:hover{background:var(--band2)}
 .how ul{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
-h1{padding-top:18px}
+h1{padding-top:12px}
+.brand{padding-top:16px}
 .pick{margin-top:12px}
 .tab{padding-inline:14px}
 .opt{flex-basis:100%}
@@ -176,6 +180,7 @@ h1{padding-top:18px}
   <div class="wrap">
     <div class="hero">
       <div>
+        <p class="brand"><svg viewBox="4 4 42 36" aria-hidden="true"><path d="M32 13.500A13 13 0 1 0 32 30.500" fill="none" stroke="#2fa35b" stroke-width="7"/><path d="M32 13.500A13 13 0 1 0 32 30.500" fill="none" stroke="#ffe94a" stroke-width="7" stroke-dasharray="7 7"/><path d="M30 22h12M37 16.500l5.500 5.500-5.500 5.500" fill="none" stroke="#fff" stroke-width="4"/></svg>Cotaflow</p>
         <h1>Veja um pedido virar proposta</h1>
         <p class="lead">O assistente monta a proposta. O vendedor confere e aprova.</p>
         <p class="pick" id="pick">Simulação com dados fictícios. Escolha um exemplo:</p>
@@ -216,7 +221,7 @@ h1{padding-top:18px}
     </ul>
   </div>
 </section>
-<footer><div class="wrap"><span>Projeto em desenvolvimento por Matheus Alves</span><button type="button" id="reset">Recomeçar</button></div></footer>
+<footer><div class="wrap"><span>Cotaflow, projeto em desenvolvimento por Matheus Alves</span><button type="button" id="reset">Recomeçar</button></div></footer>
 
 <script>
 {
