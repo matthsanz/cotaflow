@@ -65,12 +65,30 @@ h1{font-size:clamp(32px,4.4vw,50px);padding-top:16px}
 .steps li{border-top:2px solid #ffffff59;padding-top:11px;font-size:17px;line-height:1.35}
 .steps b{display:block;font:700 25px/1.15 "Barlow Semi Condensed","Arial Narrow",sans-serif;margin-bottom:3px}
 .go .steps,:root:not(.go) .lead{display:none}
-:root:not(.go) .hero{grid-template-columns:minmax(0,1fr);align-content:center;gap:24px}
+:root:not(.go) body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+:root:not(.go) .how{flex:1 0 auto}
+:root:not(.go) #top{min-height:clamp(440px,100svh - 300px,620px)}
+:root:not(.go) .stage,:root:not(.go) .tabs,:root:not(.go) .pick,:root:not(.go) #reset,.go .cta{display:none}
+:root:not(.go) header::after{height:6px;background:repeating-linear-gradient(90deg,#ffe94a 0 28px,#2fa35b 28px 56px);background-size:56px 100%;animation:earth 2.4s linear infinite}
+@keyframes earth{to{background-position:56px 0}}
+:root:not(.go) .box0{justify-content:space-between;padding-bottom:44px}
+:root:not(.go) .hero{grid-template-columns:minmax(0,1fr);align-content:space-evenly;gap:26px}
 :root:not(.go) h1{font-size:8.15cqi;line-height:1;padding-top:8px;white-space:nowrap}
-:root:not(.go) .pick{font-size:20px;font-weight:700;margin:22px 0 12px}
-:root:not(.go) .rail,:root:not(.go) .feed,:root:not(.go) .unit{display:none}
+.steps b{font-size:29px}
+.steps li{font-size:19px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:32px}
+.cta p{font-size:18px}
+#begin{border:0;border-radius:8px;background:#ffe94a;color:#0d2419;font-weight:700;font-size:23px;line-height:1.2;padding:18px 34px;min-height:66px;transition:transform .14s,background-color .14s}
+#begin:hover{background:#fff27f}
+#begin:active{transform:scale(.97)}
+#begin:focus-visible{outline-color:#fff;outline-offset:4px}
+/* ao começar: encaixa, liga e só então a aba acende e o exemplo aparece */
+.go:not(.hot) .desk{opacity:0;transform:translateY(22px)}
+.hot .desk{transition:opacity .4s .3s,transform .5s cubic-bezier(.2,.8,.3,1) .3s}
+.go:not(.hot) .glide{opacity:0}
+.hot .glide{transition:transform .42s cubic-bezier(.3,1.15,.4,1),width .42s cubic-bezier(.3,1.15,.4,1),opacity .15s .26s}
+.go:not(.hot) .tab[aria-pressed=true] .lbl{background:var(--band2);color:var(--onband)}
 .first h1{view-transition-name:title}
-.first .pick{view-transition-name:pick}
 /* quadro: o disjuntor do exemplo escolhido encaixa no trilho, liga e alimenta a sua aba */
 .tabs{position:relative;z-index:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
@@ -107,7 +125,7 @@ h1{font-size:clamp(32px,4.4vw,50px);padding-top:16px}
 .glide{position:absolute;bottom:45px;left:0;height:5px;border-radius:6px 6px 0 0;overflow:hidden;pointer-events:none;transition:transform .42s cubic-bezier(.3,1.15,.4,1),width .42s cubic-bezier(.3,1.15,.4,1)}
 .glide::before{content:"";position:absolute;inset:0 -28px 0 0;background:repeating-linear-gradient(90deg,#ffe94a 0 14px,#2fa35b 14px 28px);animation:run 1.5s linear infinite}
 @keyframes run{from{transform:translateX(-28px)}to{transform:none}}
-.idle .live,.idle .glide::before,.idle .feed::before,.still .live,.still .glide::before,.still .feed::before{animation-play-state:paused}
+.idle .live,.idle .glide::before,.idle .feed::before,.still .live,.still .glide::before,.still .feed::before,.still header::after{animation-play-state:paused!important}
 .stage{position:relative;isolation:isolate;overflow:clip;background:var(--ground)}
 header{position:relative}
 header::after{content:"";position:absolute;inset:auto 0 0;height:50px;background:var(--band2)}
@@ -221,11 +239,14 @@ footer button:hover{background:var(--band2)}
 }
 @media(max-width:600px){
 :root:not(.go) h1{font-size:15.4cqi;white-space:normal}
-:root:not(.go) .hero{gap:18px}
-:root:not(.go) .pick{margin-top:20px}
-.steps{grid-template-columns:minmax(0,1fr);gap:9px}
-.steps li{border-top-width:1px;padding-top:7px;font-size:15px;line-height:1.3}
-.steps b{font-size:20px;margin:0}
+:root:not(.go) .hero{gap:22px}
+:root:not(.go) .box0{padding-bottom:32px}
+.steps{grid-template-columns:minmax(0,1fr);gap:11px}
+.steps li{border-top-width:1px;padding-top:9px;font-size:16px;line-height:1.3}
+.steps b{font-size:22px;margin:0}
+.cta{margin-top:24px}
+#begin{width:100%}
+.cta p{font-size:16px}
 .sim{font-size:14px}
 h1{padding-top:12px}
 .brand{padding-top:16px}
@@ -259,7 +280,7 @@ h1{padding-top:12px}
 #seal path{stroke-dasharray:1;animation:tick .34s .16s ease-out both}
 @keyframes pop{from{transform:scale(.3)}}
 @keyframes tick{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.glide,.feed,.lbl svg,.unit,.lv,.slot,.face,.face2,.live{transition:none!important}.glide::before,.feed::before,.live,.tab[aria-pressed=true] .lbl svg{animation:none}#still{display:none}.brand .wire{animation:none}.flash,#seal circle,#seal path{animation:none}.opt,.main,.tab,.link,footer button{transition:none}}
+@media(prefers-reduced-motion:reduce){.hot .desk,#begin{transition:none}:root:not(.go) header::after{animation:none}.glide,.feed,.lbl svg,.unit,.lv,.slot,.face,.face2,.live{transition:none!important}.glide::before,.feed::before,.live,.tab[aria-pressed=true] .lbl svg{animation:none}#still{display:none}.brand .wire{animation:none}.flash,#seal circle,#seal path{animation:none}.opt,.main,.tab,.link,footer button{transition:none}}
 :root{--ground:linear-gradient(light-dark(#00563b,#003d2a),light-dark(#004a33,#002d1f) 900px)}
 .sheet,.paper{border-color:transparent;box-shadow:0 18px 40px -22px #000a06b3}
 </style>
@@ -278,7 +299,8 @@ h1{padding-top:12px}
         <li><b>O vendedor aprova</b>Confere, ajusta e responde.</li>
       </ul>
     </div>
-    <p class="pick" id="pick">Escolha um exemplo para começar</p>
+    <div class="cta"><button type="button" id="begin">Começar o exemplo</button><p>Cinco pedidos prontos para testar.</p></div>
+    <p class="pick" id="pick">Escolha um exemplo:</p>
     </div>
     <div class="tabs" id="tabs" role="group" aria-labelledby="pick"></div>
   </div>
@@ -299,7 +321,7 @@ h1{padding-top:12px}
   <div class="wrap">
     <h2>Na sua empresa</h2>
     <ul>
-      <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="var(--tile)"/><path d="M12 15h40v35H12z" fill="#fff"/><path d="M12 15h40v9H12z" fill="#00693f"/><path d="M12 33h40M12 41.500h40M36 24v26" stroke="#8fa399" stroke-width="2"/><path d="M39 35h10v5H39z" fill="#ffe94a"/></svg><div><b>Usa os seus preços</b>Produtos, estoque e impostos vêm da tabela ou do sistema que você já tem.</div></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="var(--tile)"/><g transform="rotate(-6 32 34)"><path d="M9.500 18.500h48v34h-48z" fill="#00150d" opacity=".18"/><path d="M8 17h48v34H8z" fill="#ffe94a"/><path d="M56 42v9h-9z" fill="#d9bd00"/><text x="32" y="42" text-anchor="middle" font-family="'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif" font-size="24" font-weight="700" fill="#15201b">1,99</text><path d="M22 12.500h20v8H22z" fill="#fff" opacity=".85"/><path d="M22 12.500h20v8H22z" fill="none" stroke="#9fb0a7" stroke-width=".8"/></g></svg><div><b>Usa os seus preços</b>Produtos, estoque e impostos vêm da tabela ou do sistema que você já tem.</div></li>
       <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="var(--tile)"/><path d="M16 10h26l8 8v36H16z" fill="#fff"/><path d="M42 10v8h8z" fill="#b9c7c0"/><path d="M22 24h20M22 31h20M22 38h10" stroke="#8fa399" stroke-width="3"/><circle cx="43" cy="45" r="11" fill="#00693f"/><path d="M37.500 45l4 4 7-8" fill="none" stroke="#fff" stroke-width="3"/></svg><div><b>Nada sai sozinho</b>O vendedor sempre confere antes de responder ao cliente.</div></li>
       <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="var(--tile)"/><path d="M9 13h46v31H9z" fill="#17211c"/><path d="M13 17h38v23H13z" fill="#fff"/><path d="M24 51h16M32 44v7" stroke="#17211c" stroke-width="4"/><path d="M27 21.500v14l12-7z" fill="#00693f"/></svg><div><b>Isto é uma simulação</b>As respostas foram preparadas. A versão real usaria IA e seria testada com pedidos da sua empresa, porque a leitura pode errar.</div></li>
     </ul>
@@ -488,14 +510,12 @@ const seen=el=>{const b=el.getBoundingClientRect();const bar=document.querySelec
 // Troca a tela com movimento; sem suporte no navegador, troca direto
 let turn=0,started=false,t1=0,t2=0;
 const root=document.documentElement;
-// Na abertura o topo já reserva a altura que terá com o quadro, para nada pular de lugar
-function fit(){const top=$('top'),was=root.classList.contains('go');top.style.minHeight='';root.classList.add('go');const a=top.offsetHeight;root.classList.remove('go');const b=top.offsetHeight;root.classList.toggle('go',was);top.style.minHeight=Math.max(a,b)+'px'}
 function stage(){
   if(started===root.classList.contains('go'))return;
   root.classList.toggle('go',started);
   clearTimeout(t1);clearTimeout(t2);
-  if(started){t1=setTimeout(()=>root.classList.add('on'),200);t2=setTimeout(()=>root.classList.add('hot'),720)}else root.classList.remove('on','hot');
-  fit();glide()}
+  if(started){const q=calm()==='auto';t1=setTimeout(()=>root.classList.add('on'),q?0:320);t2=setTimeout(()=>root.classList.add('hot'),q?0:1000);scrollTo({top:0,behavior:'instant'})}else root.classList.remove('on','hot');
+  glide()}
 function swap(draw,after,kind='item'){
   const fn=()=>{draw();stage()};
   if(started!==root.classList.contains('go'))root.classList.add('first');
@@ -512,6 +532,7 @@ for(const e of ['pointerup','pointercancel'])addEventListener(e,()=>{down=false;
 const later=f=>{const k=cur,g=()=>{if(k===cur&&!S[k].ok)f()};if(down)wait.push(g);else setTimeout(g)};
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k,was=started;started=true;if(k!==cur)go(k);else if(!was)swap(()=>{})});
+$('begin').addEventListener('click',()=>{started=true;swap(()=>{});setTimeout(()=>$('t0').focus({preventScroll:true}),60)});
 $('paper').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();show($(a.dataset.go)||$('h-prop'))});
 $('body').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]'),id=e.target.id;
@@ -538,9 +559,8 @@ $('body').addEventListener('input',e=>{if(e.target.id==='msg')S[cur].msg=e.targe
 $('reset').addEventListener('click',()=>{S=fresh();started=false;go(0,1)});
 // Movimento do topo: botão para parar, e pausa quando sai da tela
 $('still').addEventListener('click',()=>{const off=document.documentElement.classList.toggle('still');$('still').textContent=off?'Ligar movimento':'Parar movimento'});
-let seenW=0;
-if(window.ResizeObserver){const size=new ResizeObserver(()=>{if($('tabs').clientWidth!==seenW){seenW=$('tabs').clientWidth;fit()}glide()});size.observe($('tabs'))}
-document.fonts?.ready.then(()=>{fit();glide()});
+if(window.ResizeObserver){const size=new ResizeObserver(()=>{glide()});size.observe($('tabs'))}
+document.fonts?.ready.then(()=>glide());
 if(window.IntersectionObserver){const eye=new IntersectionObserver(x=>$('tabs').classList.toggle('idle',!x[0].isIntersecting));eye.observe($('tabs'))}
 render();
 }
